@@ -1,0 +1,265 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;600;700&display=swap');
+
+:root {
+    --bg-void: #07090e;
+    --bg-panel: #0e131f;
+    --bg-panel-alt: #131a2b;
+    --neon-cyan: #00f0ff;
+    --neon-amber: #ff7b00;
+    --neon-magenta: #ff2a6d;
+    --text-main: #e6edf7;
+    --text-muted: #8b9bb4;
+    --border-dim: rgba(0, 240, 255, 0.22);
+    --glow-cyan: 0 0 14px rgba(0, 240, 255, 0.35);
+    --glow-amber: 0 0 14px rgba(255, 123, 0, 0.35);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 24px 16px 48px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 18px;
+    line-height: 1.55;
+    color: var(--text-main);
+    background-color: var(--bg-void);
+    background-image:
+        radial-gradient(circle at 15% 10%, rgba(0, 240, 255, 0.08), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(255, 123, 0, 0.09), transparent 42%),
+        linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+}
+
+/* Contenitore principale */
+header,
+main,
+footer {
+    max-width: 960px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Header */
+header {
+    position: relative;
+    padding: 36px 28px;
+    margin-bottom: 28px;
+    background: linear-gradient(135deg, rgba(14, 19, 31, 0.95), rgba(19, 26, 43, 0.85));
+    border: 1px solid var(--border-dim);
+    border-left: 5px solid var(--neon-amber);
+    box-shadow: var(--glow-amber);
+    overflow: hidden;
+}
+
+header::after {
+    content: "SYS // 2099-MILANO";
+    position: absolute;
+    top: 14px;
+    right: 18px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 2px;
+    color: var(--neon-cyan);
+    opacity: 0.8;
+}
+
+h1 {
+    margin: 0 0 8px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--text-main);
+    text-shadow: 0 0 18px rgba(0, 240, 255, 0.45), 2px 2px 0 rgba(255, 123, 0, 0.45);
+}
+
+header p {
+    margin: 0;
+    color: var(--neon-cyan);
+    font-size: 1.15rem;
+    letter-spacing: 0.5px;
+}
+
+/* Sezioni e separatori */
+main {
+    background-color: rgba(14, 19, 31, 0.88);
+    border: 1px solid var(--border-dim);
+    padding: 28px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.65);
+}
+
+h2 {
+    margin: 28px 0 14px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--neon-amber);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+h2::before {
+    content: "▸";
+    color: var(--neon-cyan);
+    text-shadow: var(--glow-cyan);
+}
+
+h3 {
+    margin: 20px 0 8px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--neon-cyan);
+}
+
+p {
+    margin: 0 0 14px;
+}
+
+hr {
+    border: 0;
+    height: 1px;
+    margin: 28px 0;
+    background: linear-gradient(90deg, transparent, var(--neon-cyan), var(--neon-amber), transparent);
+    opacity: 0.55;
+}
+
+/* Immagini e gallerie */
+main>div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin: 18px 0 22px;
+}
+
+img {
+    width: 250px;
+    max-width: 100%;
+    height: 165px;
+    object-fit: cover;
+    border: 1px solid rgba(0, 240, 255, 0.35);
+    border-radius: 2px;
+    filter: contrast(1.06) saturate(1.15);
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+img:hover {
+    transform: translateY(-3px);
+    border-color: var(--neon-amber);
+    box-shadow: var(--glow-amber);
+}
+
+/* Tabelle (Programma e Budget) */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0 20px;
+    background-color: var(--bg-panel-alt);
+    border: 1px solid var(--border-dim);
+}
+
+th,
+td {
+    padding: 12px 16px;
+    text-align: left;
+    border-bottom: 1px solid rgba(0, 240, 255, 0.14);
+}
+
+th {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: var(--neon-cyan);
+    background-color: rgba(0, 240, 255, 0.08);
+}
+
+tr:hover td {
+    background-color: rgba(255, 123, 0, 0.07);
+}
+
+/* Ultima riga del budget (Totale) */
+table tr:last-child th,
+table tr:last-child td {
+    border-top: 2px solid var(--neon-amber);
+    border-bottom: none;
+    color: var(--neon-amber);
+    font-size: 1.05rem;
+}
+
+/* Liste (Checklist e Informazioni utili) */
+ul {
+    list-style: none;
+    padding-left: 0;
+    margin: 10px 0 18px;
+}
+
+li {
+    position: relative;
+    padding: 8px 12px 8px 28px;
+    margin-bottom: 6px;
+    background-color: rgba(19, 26, 43, 0.65);
+    border-left: 2px solid rgba(0, 240, 255, 0.4);
+}
+
+li::before {
+    content: "//";
+    position: absolute;
+    left: 9px;
+    color: var(--neon-amber);
+    font-weight: 700;
+}
+
+/* Link */
+a {
+    color: var(--neon-cyan);
+    text-decoration: none;
+    border-bottom: 1px dashed rgba(0, 240, 255, 0.5);
+    transition: color 0.2s ease, border-color 0.2s ease, text-shadow 0.2s ease;
+}
+
+a:hover {
+    color: var(--neon-amber);
+    border-bottom-color: var(--neon-amber);
+    text-shadow: var(--glow-amber);
+}
+
+/* Footer */
+footer {
+    margin-top: 28px;
+    padding: 20px 24px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    border-top: 1px solid var(--border-dim);
+}
+
+footer p {
+    margin: 4px 0;
+}
+
+/* Responsive su schermi piccoli */
+@media (max-width: 600px) {
+    main {
+        padding: 18px;
+    }
+
+    th,
+    td {
+        padding: 10px 10px;
+        font-size: 0.95rem;
+    }
+
+    img {
+        width: 100%;
+        height: 190px;
+    }
